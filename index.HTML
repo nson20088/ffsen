@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="vi">
+	<head>
+		<meta charset="UTF-8">
+			<meta name="viewport" content="width=device-width, initial-scale=1.0">
+				<title>FF SENSI DONI VN</title>
+
+				<style>
+
+					*{
+					margin:0;
+					padding:0;
+					box-sizing:border-box;
+					font-family:Arial,sans-serif;
+					}
+
+					body{
+					background:
+					linear-gradient(135deg,#0f0f0f,#1b0033,#001f3f);
+					min-height:100vh;
+					color:white;
+					}
+
+					.container{
+					max-width:430px;
+					margin:auto;
+					padding:20px;
+					}
+
+					.title{
+					text-align:center;
+					font-size:32px;
+					font-weight:bold;
+					margin-bottom:20px;
+
+					background:linear-gradient(
+					90deg,
+					#ff00ff,
+					#00ffff,
+					#ffd700);
+
+					-webkit-background-clip:text;
+					-webkit-text-fill-color:transparent;
+					}
+
+					.box{
+					background:rgba(255,255,255,0.08);
+					border:1px solid rgba(255,255,255,0.1);
+					backdrop-filter:blur(10px);
+					padding:18px;
+					border-radius:20px;
+					margin-top:18px;
+
+					box-shadow:
+					0 0 15px rgba(0,255,255,0.2),
+					0 0 30px rgba(255,0,255,0.15);
+					}
+
+					input{
+					width:100%;
+					padding:15px;
+					border:none;
+					border-radius:14px;
+					outline:none;
+					background:#111;
+					color:white;
+					font-size:16px;
+					border:2px solid #333;
+					}
+
+					input:focus{
+					border:2px solid #00ffff;
+					box-shadow:0 0 15px #00ffff;
+					}
+
+					.btns{
+					display:flex;
+					gap:12px;
+					margin-top:15px;
+					}
+
+					button{
+					flex:1;
+					padding:15px;
+					border:none;
+					border-radius:14px;
+					cursor:pointer;
+					font-size:15px;
+					font-weight:bold;
+					color:white;
+					transition:0.3s;
+					}
+
+					.ios{
+					background:
+					linear-gradient(
+					135deg,
+					#ff00cc,
+					#3333ff);
+					}
+
+					.android{
+					background:
+					linear-gradient(
+					135deg,
+					#00ff99,
+					#00ccff);
+					}
+
+					button:hover{
+					transform:scale(1.05);
+
+					box-shadow:
+					0 0 20px rgba(255,255,255,0.4);
+					}
+
+					.row{
+					display:flex;
+					justify-content:space-between;
+					padding:12px 0;
+
+					border-bottom:
+					1px solid rgba(255,255,255,0.1);
+					}
+
+					.row:last-child{
+					border:none;
+					}
+
+					.label{
+					color:#ddd;
+					}
+
+					.value{
+					font-weight:bold;
+					color:#00ffcc;
+
+					text-shadow:
+					0 0 10px #00ffcc;
+					}
+
+					.platform{
+					text-align:center;
+					font-size:20px;
+					font-weight:bold;
+					margin-bottom:10px;
+					color:#ffd700;
+					}
+
+					.extraTitle{
+					text-align:center;
+					color:#ccc;
+					margin-top:10px;
+					}
+
+					.big{
+					text-align:center;
+					font-size:38px;
+					font-weight:bold;
+					margin-top:10px;
+
+					color:#ff4dff;
+
+					text-shadow:
+					0 0 10px #ff00ff,
+					0 0 20px #ff00ff;
+					}
+
+					.glow{
+					animation:glow 2s infinite alternate;
+					}
+
+					@keyframes glow{
+					from{
+					box-shadow:0 0 15px #00ffff;
+					}
+
+					to{
+					box-shadow:0 0 25px #ff00ff;
+					}
+					}
+
+					.watermark{
+					text-align:center;
+					margin-top:25px;
+					margin-bottom:15px;
+					font-size:20px;
+					font-weight:bold;
+
+					background:linear-gradient(
+					90deg,
+					#ff00ff,
+					#00ffff,
+					#ffd700);
+
+					-webkit-background-clip:text;
+					-webkit-text-fill-color:transparent;
+
+					text-shadow:
+					0 0 10px rgba(255,0,255,0.5),
+					0 0 20px rgba(0,255,255,0.5);
+
+					animation:shine 2s linear infinite;
+					}
+
+					@keyframes shine{
+
+					0%{
+					opacity:0.7;
+					transform:scale(1);
+					}
+
+					100%{
+					opacity:1;
+					transform:scale(1.03);
+					}
+					}
+
+					.musicBtn{
+					width:100%;
+					padding:14px;
+					margin-top:15px;
+					border:none;
+					border-radius:14px;
+
+					background:linear-gradient(
+					135deg,
+					#ff00ff,
+					#00ffff);
+
+					color:white;
+					font-weight:bold;
+					font-size:16px;
+
+					cursor:pointer;
+
+					box-shadow:
+					0 0 15px rgba(255,0,255,0.4),
+					0 0 20px rgba(0,255,255,0.3);
+
+					transition:0.3s;
+					}
+
+					.musicBtn:hover{
+					transform:scale(1.04);
+					}
+
+				</style>
+			</head>
+
+	<body>
+
+		<div class="container">
+
+			<div class="title">
+				🔥 FF SENSI DONI VN 🔥
+			</div>
+
+			<!-- INPUT -->
+
+			<div class="box glow">
+
+				<input
+				type="text"
+				id="phone"
+				placeholder="Nhập tên điện thoại...">
+
+					<div class="btns">
+
+						<button
+						class="ios"
+						onclick="generate('ios')">
+
+							🍎 iOS
+
+						</button>
+
+						<button
+						class="android"
+						onclick="generate('android')">
+
+							🤖 ANDROID
+
+						</button>
+
+					</div>
+
+				</div>
+
+			<!-- KẾT QUẢ -->
+
+			<div class="box">
+
+				<div class="row">
+					<span class="label">Thiết bị</span>
+					<span class="value" id="device">...</span>
+				</div>
+
+				<div class="row">
+					<span class="label">Nhìn xung quanh</span>
+					<span class="value" id="v1">0</span>
+				</div>
+
+				<div class="row">
+					<span class="label">Ống ngắm hồng tâm</span>
+					<span class="value" id="v2">0</span>
+				</div>
+
+				<div class="row">
+					<span class="label">Ống ngắm 2x</span>
+					<span class="value" id="v3">0</span>
+				</div>
+
+				<div class="row">
+					<span class="label">Ống ngắm 4x</span>
+					<span class="value" id="v4">0</span>
+				</div>
+
+				<div class="row">
+					<span class="label">Ống ngắm súng ngắm</span>
+					<span class="value" id="v5">0</span>
+				</div>
+
+				<div class="row">
+					<span class="label">Camera tự do</span>
+					<span class="value" id="v6">0</span>
+				</div>
+
+			</div>
+
+			<!-- EXTRA -->
+
+			<div class="box">
+
+				<div
+				class="platform"
+				id="platform">
+
+					HỆ ĐIỀU HÀNH
+
+				</div>
+
+				<div
+				class="extraTitle"
+				id="extraTitle">
+
+					DPI ĐỀ XUẤT
+
+				</div>
+
+				<div
+				class="big"
+				id="extraValue">
+
+					0
+
+				</div>
+
+			</div>
+
+			<!-- NHẠC -->
+
+			<div class="box">
+
+				<input
+				type="file"
+				id="musicFile"
+				accept="audio/*"
+				style="display:none"
+				onchange="loadMusic(event)">
+
+					<button class="musicBtn"
+					onclick="document.getElementById('musicFile').click()">
+
+						🎵 CHỌN NHẠC
+
+					</button>
+
+					<button class="musicBtn"
+					onclick="toggleMusic()">
+
+						▶️ PHÁT / TẮT
+
+					</button>
+
+				</div>
+
+			<!-- THƯƠNG HIỆU -->
+
+			<div class="watermark">
+				@donivn
+			</div>
+
+			<audio id="music"></audio>
+
+		</div>
+
+		<script>
+
+			function rand(min,max){
+
+			return Math.floor(
+			Math.random()*(max-min+1))+min;
+			}
+
+			function generate(type){
+
+			const phone =
+			document.getElementById("phone").value;
+
+			if(phone.trim()==""){
+
+			alert("Nhập tên điện thoại!");
+
+			return;
+			}
+
+			document.getElementById("device")
+			.innerText = phone;
+
+			document.getElementById("v1")
+			.innerText = rand(100,200);
+
+			document.getElementById("v2")
+			.innerText = rand(100,200);
+
+			document.getElementById("v3")
+			.innerText = rand(100,200);
+
+			document.getElementById("v4")
+			.innerText = rand(100,200);
+
+			document.getElementById("v5")
+			.innerText = rand(100,200);
+
+			document.getElementById("v6")
+			.innerText = rand(100,200);
+
+			if(type === "ios"){
+
+			document.getElementById("platform")
+			.innerText = "🍎 iOS MODE";
+
+			document.getElementById("extraTitle")
+			.innerText = "TINH CHỈNH";
+
+			document.getElementById("extraValue")
+			.innerText = rand(100,120);
+
+			}else{
+
+			document.getElementById("platform")
+			.innerText = "🤖 ANDROID MODE";
+
+			document.getElementById("extraTitle")
+			.innerText = "DPI ĐỀ XUẤT";
+
+			document.getElementById("extraValue")
+			.innerText = rand(500,900);
+			}
+			}
+
+			const music =
+			document.getElementById("music");
+
+			let playing = false;
+
+			/* CHỌN NHẠC */
+
+			function loadMusic(event){
+
+			const file =
+			event.target.files[0];
+
+			if(file){
+
+			const url =
+			URL.createObjectURL(file);
+
+			music.src = url;
+
+			music.play();
+
+			playing = true;
+			}
+			}
+
+			/* PHÁT / TẮT */
+
+			function toggleMusic(){
+
+			if(!music.src){
+
+			alert("Hãy chọn nhạc trước!");
+
+			return;
+			}
+
+			if(!playing){
+
+			music.play();
+
+			playing = true;
+
+			}else{
+
+			music.pause();
+
+			playing = false;
+			}
+			}
+
+		</script>
+
+	</body>
+</html>
